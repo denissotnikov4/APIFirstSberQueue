@@ -1,6 +1,6 @@
 package com.example.converter.gateway.api;
 
-import com.example.converter.gateway.domain.ConversionPublicationException;
+import org.springframework.dao.DataAccessException;
 import com.example.converter.gateway.domain.InvalidXmlException;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -18,9 +18,9 @@ class ConversionErrorHandler {
         return ProblemDetail.forStatusAndDetail(HttpStatus.BAD_REQUEST, exception.getMessage());
     }
 
-    @ExceptionHandler(ConversionPublicationException.class)
-    ProblemDetail brokerUnavailable(ConversionPublicationException exception) {
-        log.error("Could not submit conversion", exception);
-        return ProblemDetail.forStatusAndDetail(HttpStatus.SERVICE_UNAVAILABLE, "Could not queue the conversion.");
+    @ExceptionHandler(DataAccessException.class)
+    ProblemDetail databaseUnavailable(DataAccessException exception) {
+        log.error("Database operation failed", exception);
+        return ProblemDetail.forStatusAndDetail(HttpStatus.SERVICE_UNAVAILABLE, "Conversion storage unavailable.");
     }
 }

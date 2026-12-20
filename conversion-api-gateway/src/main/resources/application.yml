@@ -1,4 +1,9 @@
 spring:
+  datasource:
+    url: jdbc:h2:file:./data/conversions
+  sql:
+    init:
+      mode: always
   mvc:
     servlet:
       load-on-startup: 1

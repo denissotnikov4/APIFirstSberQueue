@@ -17,6 +17,8 @@ services:
 
   conversion-api-gateway:
     build: ./conversion-api-gateway
+    volumes:
+      - gateway-data:/app/data
     ports:
       - "8080:8080"
     environment: &rabbitmq-environment
@@ -33,3 +35,6 @@ services:
     depends_on:
       rabbitmq:
         condition: service_healthy
+
+volumes:
+  gateway-data:

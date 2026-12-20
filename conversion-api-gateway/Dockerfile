@@ -8,5 +8,6 @@ FROM eclipse-temurin:21-jre
 WORKDIR /app
 COPY --from=build /build/target/application.jar .
 EXPOSE 8080
+RUN mkdir /app/data && chown 10001 /app/data
 USER 10001
 ENTRYPOINT ["java", "-jar", "application.jar"]

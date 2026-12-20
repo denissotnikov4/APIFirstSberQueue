@@ -9,13 +9,4 @@ public record ConversionRequest(
     public static ConversionRequest pending(UUID id, Instant submittedAt) {
         return new ConversionRequest(id, ConversionStatus.PENDING, submittedAt, null, null);
     }
-
-    public ConversionRequest complete(ConversionCompleted event) {
-        return new ConversionRequest(id, ConversionStatus.COMPLETED, submittedAt,
-                event.completedAt(), event.jsonResult());
-    }
-
-    public ConversionRequest fail() {
-        return new ConversionRequest(id, ConversionStatus.FAILED, submittedAt, null, null);
-    }
 }
